@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khung sườn Thiệp Mời Đám Cưới</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #faf8f6;
+      --foreground: #292524;
+      --card: #ffffff;
+      --border: #e7e5e4;
+      --muted-foreground: #78716c;
+      --primary: #be123c;
+      --primary-foreground: #ffffff;
+      --error: #dc2626;
+    }
+    .edit-mode [data-editable="true"] {
+      outline: 1px dashed color-mix(in srgb, var(--primary) 45%, transparent);
+      outline-offset: 3px;
+      border-radius: 4px;
+      transition: outline-color 0.15s ease, background-color 0.15s ease;
+    }
+    .edit-mode [data-editable="true"]:hover,
+    .edit-mode [data-editable="true"]:focus {
+      outline: 1.5px solid var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 6%, transparent);
+    }
+    .preview-mode .editor-only {
+      display: none !important;
+    }
+    .preview-mode .upload-placeholder {
+      border-style: solid !important;
+    }
+    .upload-frame.drag-over {
+      border-color: var(--primary) !important;
+      background-color: color-mix(in srgb, var(--primary) 10%, transparent) !important;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 edit-mode">
+
+  <!-- Sticky Control Bar -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur px-4 py-2.5">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] text-xs font-semibold">💍</span>
+        <div class="min-w-0">
+          <h1 class="text-sm font-semibold truncate">Khung sườn Thiệp Mời Đám Cưới</h1>
+          <p id="mode-hint" class="text-xs text-[var(--muted-foreground)] truncate">Bấm vào chữ để sửa • Bấm hoặc kéo thả ảnh vào khung để tải lên</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="toggle-mode-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card)] transition cursor-pointer">
+          👁️ Xem trước
+        </button>
+        <button id="export-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          ⬇️ Xuất HTML
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="invitation-root" class="max-w-4xl mx-auto px-4 py-6 space-y-10">
+
+    <!-- 1. HERO / BÌA THIỆP -->
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden shadow-sm">
+      <div class="relative aspect-[16/9] sm:aspect-[21/9] w-full">
+        <!-- Upload Frame: Hero Cover -->
+        <div class="upload-frame group relative w-full h-full border-b border-dashed border-[var(--border)] bg-[var(--background)]/60 flex flex-col items-center justify-center overflow-hidden cursor-pointer" data-frame-id="hero-cover">
+          <img class="preview-img hidden w-full h-full object-cover" alt="Ảnh bìa đám cưới" />
+          <div class="upload-placeholder flex flex-col items-center justify-center text-center p-6 gap-2">
+            <div class="w-12 h-12 rounded-full border border-[var(--border)] bg-[var(--card)] flex items-center justify-center text-lg">🖼️</div>
+            <p class="text-sm font-medium">Khung Ảnh Bìa Chính (Hero Banner)</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Khuyên dùng ảnh ngang (16:9). Bấm hoặc kéo thả ảnh vào đây</p>
+            <span class="editor-only mt-1 px-3 py-1 rounded-md text-xs font-medium bg-[var(--primary)]/15 text-[var(--primary)]">Chọn ảnh tải lên</span>
+          </div>
+          <div class="editor-only frame-actions hidden absolute top-3 right-3 flex gap-1.5 z-10">
+            <button type="button" class="change-btn px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--card)]/90 border border-[var(--border)] shadow-sm cursor-pointer">Đổi ảnh</button>
+            <button type="button" class="remove-btn px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--card)]/90 border border-[var(--border)] text-[var(--error)] shadow-sm cursor-pointer">Xóa</button>
+          </div>
+          <input type="file" accept="image/*" class="file-input hidden" />
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 text-center space-y-3">
+        <p class="text-xs uppercase tracking-[0.2em] text-[var(--muted-foreground)]" data-editable="true">Save The Date • Trân Trọng Kính Mời</p>
+        <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">
+          <span data-editable="true">Minh Anh</span>
+          <span class="mx-2 text-[var(--primary)]">&amp;</span>
+          <span data-editable="true">Hoàng Nam</span>
+        </h2>
+        <p class="text-sm text-[var(--muted-foreground)] max-w-xl mx-auto" data-editable="true">
+          Sự hiện diện của quý vị là niềm vinh hạnh lớn nhất trong ngày trọng đại của gia đình chúng tôi.
+        </p>
+        <div class="pt-2 inline-flex flex-wrap items-center justify-center gap-3 text-xs font-medium">
+          <span class="px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)]" data-editable="true">📅 Chủ Nhật, 28.12.2026</span>
+          <span class="px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)]" data-editable="true">📍 TP. Hồ Chí Minh</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ĐẾM NGƯỢC (COUNTDOWN) -->
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 text-center space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-base font-semibold" data-editable="true">Đếm ngược tới ngày chung đôi</h3>
+        <label class="editor-only text-xs text-[var(--muted-foreground)] flex items-center gap-2">
+          Ngày cưới:
+          <input id="wedding-date-input" type="datetime-local" value="2026-12-28T11:00" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs" />
+        </label>
+      </div>
+      <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+          <div id="cd-days" class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--primary)]">00</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Ngày</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+          <div id="cd-hours" class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--primary)]">00</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Giờ</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+          <div id="cd-mins" class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--primary)]">00</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Phút</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+          <div id="cd-secs" class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--primary)]">00</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Giây</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CÔ DÂU & CHÚ RỂ -->
+    <section class="space-y-4">
+      <div class="text-center space-y-1">
+        <h3 class="text-lg font-semibold" data-editable="true">Nhân Vật Chính</h3>
+        <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">Giới thiệu hai bên gia đình &amp; cặp đôi</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Chú rể -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 text-center">
+          <div class="aspect-[3/4] max-w-[240px] mx-auto rounded-xl overflow-hidden">
+            <div class="upload-frame group relative w-full h-full border-2 border-dashed border-[var(--border)] rounded-xl bg-[var(--background)]/60 flex flex-col items-center justify-center cursor-pointer overflow-hidden" data-frame-id="groom-photo">
+              <img class="preview-img hidden w-full h-full object-cover" alt="Ảnh chú rể" />
+              <div class="upload-placeholder flex flex-col items-center justify-center p-4 gap-1.5 text-center">
+                <span class="text-2xl">🤵</span>
+                <p class="text-xs font-medium">Khung Ảnh Chú Rể</p>
+                <p class="text-xs text-[var(--muted-foreground)]">Tỉ lệ dọc 3:4</p>
+                <span class="editor-only mt-1 px-2.5 py-1 rounded text-xs bg-[var(--primary)]/15 text-[var(--primary)]">Tải ảnh</span>
+              </div>
+              <div class="editor-only frame-actions hidden absolute top-2 right-2 flex gap-1 z-10">
+                <button type="button" class="change-btn px-2 py-1 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] cursor-pointer">Đổi</button>
+                <button type="button" class="remove-btn px-2 py-1 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] text-[var(--error)] cursor-pointer">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <p class="text-xs uppercase tracking-wider text-[var(--muted-foreground)]" data-editable="true">Chú Rể • Nhà Trai</p>
+            <h4 class="text-lg font-semibold" data-editable="true">Nguyễn Hoàng Nam</h4>
+            <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">Con ông: Nguyễn Văn A &amp; Bà: Trần Thị B</p>
+            <p class="text-xs text-[var(--muted-foreground)] pt-1" data-editable="true">Một chàng trai ấm áp, luôn tin rằng gia đình là nơi bình yên nhất.</p>
+          </div>
+        </div>
+
+        <!-- Cô dâu -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 text-center">
+          <div class="aspect-[3/4] max-w-[240px] mx-auto rounded-xl overflow-hidden">
+            <div class="upload-frame group relative w-full h-full border-2 border-dashed border-[var(--border)] rounded-xl bg-[var(--background)]/60 flex flex-col items-center justify-center cursor-pointer overflow-hidden" data-frame-id="bride-photo">
+              <img class="preview-img hidden w-full h-full object-cover" alt="Ảnh cô dâu" />
+              <div class="upload-placeholder flex flex-col items-center justify-center p-4 gap-1.5 text-center">
+                <span class="text-2xl">👰</span>
+                <p class="text-xs font-medium">Khung Ảnh Cô Dâu</p>
+                <p class="text-xs text-[var(--muted-foreground)]">Tỉ lệ dọc 3:4</p>
+                <span class="editor-only mt-1 px-2.5 py-1 rounded text-xs bg-[var(--primary)]/15 text-[var(--primary)]">Tải ảnh</span>
+              </div>
+              <div class="editor-only frame-actions hidden absolute top-2 right-2 flex gap-1 z-10">
+                <button type="button" class="change-btn px-2 py-1 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] cursor-pointer">Đổi</button>
+                <button type="button" class="remove-btn px-2 py-1 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] text-[var(--error)] cursor-pointer">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <p class="text-xs uppercase tracking-wider text-[var(--muted-foreground)]" data-editable="true">Cô Dâu • Nhà Gái</p>
+            <h4 class="text-lg font-semibold" data-editable="true">Lê Minh Anh</h4>
+            <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">Con ông: Lê Văn C &amp; Bà: Phạm Thị D</p>
+            <p class="text-xs text-[var(--muted-foreground)] pt-1" data-editable="true">Cô gái yêu thích sự giản dị, nụ cười rạng rỡ và những chuyến đi cùng nhau.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CÂU CHUYỆN TÌNH YÊU -->
+    <section class="space-y-4">
+      <div class="text-center space-y-1">
+        <h3 class="text-lg font-semibold" data-editable="true">Câu Chuyện Tình Yêu</h3>
+        <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">Những cột mốc đáng nhớ trên hành trình của chúng mình</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Milestone 1 -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+          <div class="aspect-[4/3] rounded-xl overflow-hidden">
+            <div class="upload-frame group relative w-full h-full border-2 border-dashed border-[var(--border)] rounded-xl bg-[var(--background)]/60 flex flex-col items-center justify-center cursor-pointer overflow-hidden">
+              <img class="preview-img hidden w-full h-full object-cover" alt="Kỷ niệm 1" />
+              <div class="upload-placeholder flex flex-col items-center justify-center p-3 gap-1 text-center">
+                <span class="text-xl">📸</span>
+                <p class="text-xs font-medium">Ảnh Kỷ Niệm 1</p>
+                <span class="editor-only text-xs text-[var(--primary)]">+ Tải ảnh</span>
+              </div>
+              <div class="editor-only frame-actions hidden absolute top-2 right-2 flex gap-1 z-10">
+                <button type="button" class="change-btn px-2 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] cursor-pointer">Đổi</button>
+                <button type="button" class="remove-btn px-2 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] text-[var(--error)] cursor-pointer">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="space-y-1">
+            <span class="text-xs font-medium text-[var(--primary)]" data-editable="true">Tháng 05 / 2022</span>
+            <h4 class="text-sm font-semibold" data-editable="true">Lần đầu gặp gỡ</h4>
+            <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">Một buổi chiều mưa tình cờ tại quán cà phê quen, ánh mắt chạm nhau.</p>
+          </div>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+          <div class="aspect-[4/3] rounded-xl overflow-hidden">
+            <div class="upload-frame group relative w-full h-full border-2 border-dashed border-[var(--border)] rounded-xl bg-[var(--background)]/60 flex flex-col items-center justify-center cursor-pointer overflow-hidden">
+              <img class="preview-img hidden w-full h-full object-cover" alt="Kỷ niệm 2" />
+              <div class="upload-placeholder flex flex-col items-center justify-center p-3 gap-1 text-center">
+                <span class="text-xl">📸</span>
+                <p class="text-xs font-medium">Ảnh Kỷ Niệm 2</p>
+                <span class="editor-only text-xs text-[var(--primary)]">+ Tải ảnh</span>
+              </div>
+              <div class="editor-only frame-actions hidden absolute top-2 right-2 flex gap-1 z-10">
+                <button type="button" class="change-btn px-2 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] cursor-pointer">Đổi</button>
+                <button type="button" class="remove-btn px-2 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] text-[var(--error)] cursor-pointer">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="space-y-1">
+            <span class="text-xs font-medium text-[var(--primary)]" data-editable="true">Tháng 11 / 2024</span>
+            <h4 class="text-sm font-semibold" data-editable="true">Lời cầu hôn</h4>
+            <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">Dưới ánh hoàng hôn bên bờ biển, câu hỏi "Làm vợ anh nhé?" được thốt lên.</p>
+          </div>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+          <div class="aspect-[4/3] rounded-xl overflow-hidden">
+            <div class="upload-frame group relative w-full h-full border-2 border-dashed border-[var(--border)] rounded-xl bg-[var(--background)]/60 flex flex-col items-center justify-center cursor-pointer overflow-hidden">
+              <img class="preview-img hidden w-full h-full object-cover" alt="Kỷ niệm 3" />
+              <div class="upload-placeholder flex flex-col items-center justify-center p-3 gap-1 text-center">
+                <span class="text-xl">📸</span>
+                <p class="text-xs font-medium">Ảnh Kỷ Niệm 3</p>
+                <span class="editor-only text-xs text-[var(--primary)]">+ Tải ảnh</span>
+              </div>
+              <div class="editor-only frame-actions hidden absolute top-2 right-2 flex gap-1 z-10">
+                <button type="button" class="change-btn px-2 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] cursor-pointer">Đổi</button>
+                <button type="button" class="remove-btn px-2 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] text-[var(--error)] cursor-pointer">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="space-y-1">
+            <span class="text-xs font-medium text-[var(--primary)]" data-editable="true">Tháng 12 / 2026</span>
+            <h4 class="text-sm font-semibold" data-editable="true">Về chung một nhà</h4>
+            <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">Chính thức viết tiếp chương mới của cuộc đời bên gia đình và bạn bè.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. THỜI GIAN & ĐỊA ĐIỂM -->
+    <section class="space-y-4">
+      <div class="text-center space-y-1">
+        <h3 class="text-lg font-semibold" data-editable="true">Thông Tin Hôn Lễ</h3>
+        <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">Thời gian, địa điểm tổ chức và sơ đồ đường đi</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Lễ Gia Tiên -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+          <div class="aspect-[16/9] rounded-xl overflow-hidden">
+            <div class="upload-frame group relative w-full h-full border-2 border-dashed border-[var(--border)] rounded-xl bg-[var(--background)]/60 flex flex-col items-center justify-center cursor-pointer overflow-hidden">
+              <img class="preview-img hidden w-full h-full object-cover" alt="Ảnh Lễ Gia Tiên" />
+              <div class="upload-placeholder flex flex-col items-center justify-center p-4 gap-1 text-center">
+                <span class="text-xl">🏮</span>
+                <p class="text-xs font-medium">Khung Ảnh Tư Gia / Lễ Gia Tiên</p>
+                <span class="editor-only text-xs text-[var(--primary)]">+ Tải ảnh</span>
+              </div>
+              <div class="editor-only frame-actions hidden absolute top-2 right-2 flex gap-1 z-10">
+                <button type="button" class="change-btn px-2 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] cursor-pointer">Đổi</button>
+                <button type="button" class="remove-btn px-2 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] text-[var(--error)] cursor-pointer">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <h4 class="text-base font-semibold" data-editable="true">Lễ Vu Quy &amp; Lễ Thành Hôn</h4>
+            <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">⏰ 08:30 Sáng • Chủ Nhật, 28/12/2026</p>
+            <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">📍 Số 123 Đường Hoa Hồng, Quận Phú Nhuận, TP. HCM</p>
+          </div>
+        </div>
+
+        <!-- Tiệc Cưới -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+          <div class="aspect-[16/9] rounded-xl overflow-hidden">
+            <div class="upload-frame group relative w-full h-full border-2 border-dashed border-[var(--border)] rounded-xl bg-[var(--background)]/60 flex flex-col items-center justify-center cursor-pointer overflow-hidden">
+              <img class="preview-img hidden w-full h-full object-cover" alt="Ảnh Nhà Hàng Tiệc Cưới" />
+              <div class="upload-placeholder flex flex-col items-center justify-center p-4 gap-1 text-center">
+                <span class="text-xl">🥂</span>
+                <p class="text-xs font-medium">Khung Ảnh Sảnh Tiệc / Bản Đồ</p>
+                <span class="editor-only text-xs text-[var(--primary)]">+ Tải ảnh</span>
+              </div>
+              <div class="editor-only frame-actions hidden absolute top-2 right-2 flex gap-1 z-10">
+                <button type="button" class="change-btn px-2 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] cursor-pointer">Đổi</button>
+                <button type="button" class="remove-btn px-2 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] text-[var(--error)] cursor-pointer">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <h4 class="text-base font-semibold" data-editable="true">Tiệc Mừng Chung Vui</h4>
+            <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">⏰ 18:00 Tối • Chủ Nhật, 28/12/2026 (Đón khách lúc 17:30)</p>
+            <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">📍 Trung Tâm Hội Nghị White Palace, Sảnh Diamond</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ALBUM ẢNH CƯỚI (GALLERY) -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-semibold" data-editable="true">Album Ảnh Cưới</h3>
+          <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">Khoảnh khắc hạnh phúc của chúng mình</p>
+        </div>
+        <div class="editor-only flex items-center gap-2">
+          <label class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--background)] cursor-pointer">
+            📤 Tải nhiều ảnh
+            <input id="bulk-gallery-input" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+          <button id="add-gallery-frame-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)]/15 text-[var(--primary)] hover:opacity-90 cursor-pointer">
+            + Thêm khung ảnh
+          </button>
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+        <!-- 6 default gallery frames -->
+      </div>
+    </section>
+
+    <!-- 7. MỪNG CƯỚI / QR CODE -->
+    <section class="space-y-4">
+      <div class="text-center space-y-1">
+        <h3 class="text-lg font-semibold" data-editable="true">Hộp Mừng Cưới</h3>
+        <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">Gửi trao yêu thương từ phương xa</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
+        <!-- QR Nhà Trai -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 text-center space-y-3">
+          <h4 class="text-sm font-semibold" data-editable="true">Mừng Cưới Nhà Trai</h4>
+          <div class="w-40 h-40 mx-auto rounded-xl overflow-hidden">
+            <div class="upload-frame group relative w-full h-full border-2 border-dashed border-[var(--border)] rounded-xl bg-[var(--background)]/60 flex flex-col items-center justify-center cursor-pointer overflow-hidden">
+              <img class="preview-img hidden w-full h-full object-contain bg-white" alt="QR Nhà Trai" />
+              <div class="upload-placeholder flex flex-col items-center justify-center p-3 gap-1 text-center">
+                <span class="text-xl">📱</span>
+                <p class="text-xs font-medium">Khung Ảnh QR</p>
+                <span class="editor-only text-xs text-[var(--primary)]">Tải QR</span>
+              </div>
+              <div class="editor-only frame-actions hidden absolute top-1.5 right-1.5 flex gap-1 z-10">
+                <button type="button" class="change-btn px-1.5 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] cursor-pointer">Đổi</button>
+                <button type="button" class="remove-btn px-1.5 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] text-[var(--error)] cursor-pointer">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] space-y-0.5">
+            <p data-editable="true">Ngân hàng: Vietcombank</p>
+            <p data-editable="true">STK: 0123 4567 8910</p>
+            <p data-editable="true">Chủ TK: NGUYEN HOANG NAM</p>
+          </div>
+        </div>
+
+        <!-- QR Nhà Gái -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 text-center space-y-3">
+          <h4 class="text-sm font-semibold" data-editable="true">Mừng Cưới Nhà Gái</h4>
+          <div class="w-40 h-40 mx-auto rounded-xl overflow-hidden">
+            <div class="upload-frame group relative w-full h-full border-2 border-dashed border-[var(--border)] rounded-xl bg-[var(--background)]/60 flex flex-col items-center justify-center cursor-pointer overflow-hidden">
+              <img class="preview-img hidden w-full h-full object-contain bg-white" alt="QR Nhà Gái" />
+              <div class="upload-placeholder flex flex-col items-center justify-center p-3 gap-1 text-center">
+                <span class="text-xl">📱</span>
+                <p class="text-xs font-medium">Khung Ảnh QR</p>
+                <span class="editor-only text-xs text-[var(--primary)]">Tải QR</span>
+              </div>
+              <div class="editor-only frame-actions hidden absolute top-1.5 right-1.5 flex gap-1 z-10">
+                <button type="button" class="change-btn px-1.5 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] cursor-pointer">Đổi</button>
+                <button type="button" class="remove-btn px-1.5 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] text-[var(--error)] cursor-pointer">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] space-y-0.5">
+            <p data-editable="true">Ngân hàng: Techcombank</p>
+            <p data-editable="true">STK: 1903 4567 8910</p>
+            <p data-editable="true">Chủ TK: LE MINH ANH</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. XÁC NHẬN THAM DỰ (RSVP) & SỔ LƯU BÚT -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <form id="rsvp-form" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+        <h3 class="text-base font-semibold" data-editable="true">Xác Nhận Tham Dự &amp; Gửi Lời Chúc</h3>
+        <div class="space-y-1">
+          <label class="text-xs text-[var(--muted-foreground)]">Tên của bạn</label>
+          <input id="rsvp-name" type="text" required placeholder="Ví dụ: Anh Tuấn - Bạn chú rể" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label class="text-xs text-[var(--muted-foreground)]">Tham dự</label>
+            <select id="rsvp-status" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+              <option value="Sẽ tham dự">Có, mình sẽ đến</option>
+              <option value="Xin phép vắng">Tiếc quá, mình bận</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs text-[var(--muted-foreground)]">Số lượng khách</label>
+            <input id="rsvp-guests" type="number" min="1" max="10" value="1" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs" />
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label class="text-xs text-[var(--muted-foreground)]">Lời chúc gửi cặp đôi</label>
+          <textarea id="rsvp-message" rows="3" required placeholder="Chúc hai bạn trăm năm hạnh phúc..." class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs focus:outline-none focus:border-[var(--primary)]"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          Gửi Xác Nhận &amp; Lời Chúc
+        </button>
+      </form>
+
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+        <h3 class="text-base font-semibold">Sổ Lưu Bút</h3>
+        <div id="wishes-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">Chị Lan (Đồng nghiệp)</span>
+              <span class="text-xs text-[var(--primary)]">Sẽ tham dự • 2 khách</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Chúc Minh Anh và Hoàng Nam trăm năm hạnh phúc, sớm có tin vui nhé!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FOOTER / ẢNH KẾT -->
+    <footer class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 text-center space-y-4">
+      <div class="w-24 h-24 mx-auto rounded-full overflow-hidden">
+        <div class="upload-frame group relative w-full h-full border-2 border-dashed border-[var(--border)] rounded-full bg-[var(--background)]/60 flex flex-col items-center justify-center cursor-pointer overflow-hidden">
+          <img class="preview-img hidden w-full h-full object-cover" alt="Ảnh kết" />
+          <div class="upload-placeholder flex flex-col items-center justify-center p-2 text-center">
+            <span class="text-lg">❤️</span>
+            <p class="text-xs">Ảnh kết</p>
+          </div>
+          <div class="editor-only frame-actions hidden absolute inset-0 bg-black/40 items-center justify-center gap-1 z-10">
+            <button type="button" class="change-btn px-2 py-0.5 rounded text-xs bg-[var(--card)] cursor-pointer">Đổi</button>
+          </div>
+          <input type="file" accept="image/*" class="file-input hidden" />
+        </div>
+      </div>
+      <p class="text-sm font-medium" data-editable="true">Thank You! • Chân thành cảm ơn sự hiện diện của quý vị</p>
+      <p class="text-xs text-[var(--muted-foreground)]" data-editable="true">Minh Anh &amp; Hoàng Nam • 28.12.2026</p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const toggleModeBtn = document.getElementById('toggle-mode-btn');
+      const modeHint = document.getElementById('mode-hint');
+      const exportBtn = document.getElementById('export-btn');
+      const galleryGrid = document.getElementById('gallery-grid');
+      const addGalleryBtn = document.getElementById('add-gallery-frame-btn');
+      const bulkGalleryInput = document.getElementById('bulk-gallery-input');
+      const dateInput = document.getElementById('wedding-date-input');
+
+      // 1. Setup Upload Frame Behavior
+      function bindUploadFrame(frame) {
+        if (frame.dataset.bound === '1') return;
+        frame.dataset.bound = '1';
+
+        const fileInput = frame.querySelector('.file-input');
+        const previewImg = frame.querySelector('.preview-img');
+        const placeholder = frame.querySelector('.upload-placeholder');
+        const actions = frame.querySelector('.frame-actions');
+        const changeBtn = frame.querySelector('.change-btn');
+        const removeBtn = frame.querySelector('.remove-btn');
+
+        function loadFile(file) {
+          if (!file || !file.type.startsWith('image/')) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            previewImg.src = e.target.result;
+            previewImg.classList.remove('hidden');
+            if (placeholder) placeholder.classList.add('hidden');
+            if (actions) actions.classList.remove('hidden');
+          };
+          reader.readAsDataURL(file);
+        }
+
+        frame.addEventListener('click', (e) => {
+          if (body.classList.contains('preview-mode')) return;
+          if (e.target.closest('.frame-actions')) return;
+          fileInput.click();
+        });
+
+        if (changeBtn) {
+          changeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            fileInput.click();
+          });
+        }
+
+        if (removeBtn) {
+          removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            previewImg.src = '';
+            previewImg.classList.add('hidden');
+            if (placeholder) placeholder.classList.remove('hidden');
+            if (actions) actions.classList.add('hidden');
+            fileInput.value = '';
+          });
+        }
+
+        fileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            loadFile(e.target.files[0]);
+          }
+        });
+
+        // Drag & Drop support
+        frame.addEventListener('dragover', (e) => {
+          if (body.classList.contains('preview-mode')) return;
+          e.preventDefault();
+          frame.classList.add('drag-over');
+        });
+        frame.addEventListener('dragleave', () => {
+          frame.classList.remove('drag-over');
+        });
+        frame.addEventListener('drop', (e) => {
+          if (body.classList.contains('preview-mode')) return;
+          e.preventDefault();
+          frame.classList.remove('drag-over');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            loadFile(e.dataTransfer.files[0]);
+          }
+        });
+      }
+
+      document.querySelectorAll('.upload-frame').forEach(bindUploadFrame);
+
+      // 2. Gallery Frames
+      let galleryCount = 0;
+      function createGalleryFrame(initialDataUrl = null) {
+        galleryCount++;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'aspect-[3/4] rounded-xl overflow-hidden';
+        wrapper.innerHTML = `
+          <div class="upload-frame group relative w-full h-full border-2 border-dashed border-[var(--border)] rounded-xl bg-[var(--background)]/60 flex flex-col items-center justify-center cursor-pointer overflow-hidden">
+            <img class="preview-img ${initialDataUrl ? '' : 'hidden'} w-full h-full object-cover" src="${initialDataUrl || ''}" alt="Ảnh cưới ${galleryCount}" />
+            <div class="upload-placeholder ${initialDataUrl ? 'hidden' : ''} flex flex-col items-center justify-center p-3 gap-1 text-center">
+              <span class="text-xl">🖼️</span>
+              <p class="text-xs font-medium">Ảnh Album #${galleryCount}</p>
+              <span class="editor-only text-xs text-[var(--primary)]">+ Tải ảnh</span>
+            </div>
+            <div class="editor-only frame-actions ${initialDataUrl ? '' : 'hidden'} absolute top-2 right-2 flex gap-1 z-10">
+              <button type="button" class="change-btn px-2 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] cursor-pointer">Đổi</button>
+              <button type="button" class="remove-btn px-2 py-0.5 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] text-[var(--error)] cursor-pointer">Xóa</button>
+            </div>
+            <input type="file" accept="image/*" class="file-input hidden" />
+          </div>
+        `;
+        galleryGrid.appendChild(wrapper);
+        bindUploadFrame(wrapper.querySelector('.upload-frame'));
+      }
+
+      for (let i = 0; i < 6; i++) createGalleryFrame();
+
+      addGalleryBtn.addEventListener('click', () => createGalleryFrame());
+
+      bulkGalleryInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+        if (!files.length) return;
+        const emptyFrames = Array.from(galleryGrid.querySelectorAll('.upload-frame')).filter(f =>
+          f.querySelector('.preview-img').classList.contains('hidden')
+        );
+        files.forEach((file, idx) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            if (idx < emptyFrames.length) {
+              const frame = emptyFrames[idx];
+              frame.querySelector('.preview-img').src = ev.target.result;
+              frame.querySelector('.preview-img').classList.remove('hidden');
+              frame.querySelector('.upload-placeholder').classList.add('hidden');
+              frame.querySelector('.frame-actions').classList.remove('hidden');
+            } else {
+              createGalleryFrame(ev.target.result);
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+        e.target.value = '';
+      });
+
+      // 3. Inline Text Editing & Mode Toggle
+      function syncEditableState() {
+        const isEdit = body.classList.contains('edit-mode');
+        document.querySelectorAll('[data-editable="true"]').forEach(el => {
+          el.contentEditable = isEdit ? 'true' : 'false';
+        });
+      }
+      syncEditableState();
+
+      toggleModeBtn.addEventListener('click', () => {
+        const isEdit = body.classList.contains('edit-mode');
+        if (isEdit) {
+          body.classList.remove('edit-mode');
+          body.classList.add('preview-mode');
+          toggleModeBtn.textContent = '✏️ Quay lại chỉnh sửa';
+          modeHint.textContent = 'Đang ở chế độ Xem trước thiệp hoàn chỉnh';
+        } else {
+          body.classList.remove('preview-mode');
+          body.classList.add('edit-mode');
+          toggleModeBtn.textContent = '👁️ Xem trước';
+          modeHint.textContent = 'Bấm vào chữ để sửa • Bấm hoặc kéo thả ảnh vào khung để tải lên';
+        }
+        syncEditableState();
+      });
+
+      // 4. Countdown Timer
+      function updateCountdown() {
+        const target = new Date(dateInput.value).getTime();
+        const now = Date.now();
+        const diff = Math.max(0, target - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      dateInput.addEventListener('change', updateCountdown);
+
+      // 5. RSVP & Wishes
+      const rsvpForm = document.getElementById('rsvp-form');
+      const wishesList = document.getElementById('wishes-list');
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('rsvp-name').value.trim();
+        const status = document.getElementById('rsvp-status').value;
+        const guests = document.getElementById('rsvp-guests').value;
+        const message = document.getElementById('rsvp-message').value.trim();
+        if (!name || !message) return;
+
+        const card = document.createElement('div');
+        card.className = 'p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1';
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-2';
+        const nameEl = document.createElement('span');
+        nameEl.className = 'text-xs font-semibold';
+        nameEl.textContent = name;
+        const statusEl = document.createElement('span');
+        statusEl.className = 'text-xs text-[var(--primary)]';
+        statusEl.textContent = `${status} • ${guests} khách`;
+        header.append(nameEl, statusEl);
+
+        const msgEl = document.createElement('p');
+        msgEl.className = 'text-xs text-[var(--muted-foreground)]';
+        msgEl.textContent = message;
+
+        card.append(header, msgEl);
+        wishesList.prepend(card);
+        rsvpForm.reset();
+      });
+
+      // 6. Export Standalone HTML
+      exportBtn.addEventListener('click', () => {
+        const clone = document.getElementById('invitation-root').cloneNode(true);
+        clone.querySelectorAll('.editor-only').forEach(el => el.remove());
+        clone.querySelectorAll('[data-editable]').forEach(el => el.removeAttribute('contenteditable'));
+        clone.querySelectorAll('input[type="file"]').forEach(el => el.remove());
+
+        const html = `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Mời Đám Cưới</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <style>
+    :root {
+      --background: #faf8f6;
+      --foreground: #292524;
+      --card: #ffffff;
+      --border: #e7e5e4;
+      --muted-foreground: #78716c;
+      --primary: #be123c;
+      --primary-foreground: #ffffff;
+      --error: #dc2626;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  ${clone.outerHTML}
+</body>
+</html>`;
+
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'thiep-moi-dam-cuoi.html';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
+</html>
