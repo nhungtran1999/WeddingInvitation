@@ -1031,6 +1031,11 @@
         <button type="submit" class="btn btn-primary btn-full">
           Gửi Xác Nhận &amp; Lời Chúc
         </button>
+        <p id="rsvp-feedback" class="text-xs text-muted hidden"></p>
+        <div class="editor-only field" style="margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--border);">
+          <label class="field-label">🔗 Link Google Apps Script (lưu tự động vào Google Sheet)</label>
+          <input id="gsheet-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="input" />
+        </div>
       </form>
 
       <div class="card card-pad stack-md">
@@ -1251,17 +1256,25 @@
       setInterval(updateCountdown, 1000);
       dateInput.addEventListener('change', updateCountdown);
 
-      // 5. RSVP & Wishes
+      // 5. RSVP & Wishes (Auto-save to Google Sheet via Apps Script)
       const rsvpForm = document.getElementById('rsvp-form');
       const wishesList = document.getElementById('wishes-list');
-      rsvpForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('rsvp-name').value.trim();
-        const status = document.getElementById('rsvp-status').value;
-        const guests = document.getElementById('rsvp-guests').value;
-        const message = document.getElementById('rsvp-message').value.trim();
-        if (!name || !message) return;
+      const rsvpFeedback = document.getElementById('rsvp-feedback');
+      const gsheetInput = document.getElementById('gsheet-url-input');
+      const STORAGE_KEY = 'wedding_gsheet_script_url';
 
+      if (gsheetInput) {
+        gsheetInput.value = localStorage.getItem(STORAGE_KEY) || '';
+        gsheetInput.addEventListener('input', () => {
+          localStorage.setItem(STORAGE_KEY, gsheetInput.value.trim());
+        });
+      }
+
+      function getSheetUrl() {
+        return (gsheetInput ? gsheetInput.value.trim() : '') || localStorage.getItem(STORAGE_KEY) || '';
+      }
+
+      function appendWishCard(name, status, guests, message) {
         const card = document.createElement('div');
         card.className = 'wish-card';
         const header = document.createElement('div');
@@ -1280,7 +1293,56 @@
 
         card.append(header, msgEl);
         wishesList.prepend(card);
+      }
+
+      async function loadWishesFromSheet() {
+        const url = getSheetUrl();
+        if (!url) return;
+        try {
+          const res = await fetch(url);
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.items) && data.items.length) {
+            wishesList.innerHTML = '';
+            data.items.slice().reverse().forEach(item => {
+              appendWishCard(item.name || 'Khách mời', item.status || '', item.guests || 1, item.message || '');
+            });
+          }
+        } catch (err) {
+          console.warn('Không tải được lời chúc từ Google Sheet:', err);
+        }
+      }
+      loadWishesFromSheet();
+
+      rsvpForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('rsvp-name').value.trim();
+        const status = document.getElementById('rsvp-status').value;
+        const guests = document.getElementById('rsvp-guests').value;
+        const message = document.getElementById('rsvp-message').value.trim();
+        if (!name || !message) return;
+
+        appendWishCard(name, status, guests, message);
+        const sheetUrl = getSheetUrl();
         rsvpForm.reset();
+        if (gsheetInput) gsheetInput.value = sheetUrl;
+
+        if (sheetUrl) {
+          rsvpFeedback.classList.remove('hidden');
+          rsvpFeedback.textContent = '⏳ Đang lưu vào Google Sheet...';
+          try {
+            await fetch(sheetUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ name, status, guests, message })
+            });
+            rsvpFeedback.textContent = '✅ Đã gửi & lưu tự động vào Google Sheet!';
+          } catch (err) {
+            rsvpFeedback.textContent = '⚠️ Đã hiển thị trên thiệp, nhưng lỗi kết nối Google Sheet.';
+          }
+        } else {
+          rsvpFeedback.classList.remove('hidden');
+          rsvpFeedback.textContent = '✅ Đã ghi nhận lời chúc! (Gắn link Google Apps Script để tự động lưu vào Sheet)';
+        }
       });
 
       // 6. Export Standalone HTML (with embedded CSS, zero external CDN)
@@ -1290,6 +1352,7 @@
         clone.querySelectorAll('[data-editable]').forEach(el => el.removeAttribute('contenteditable'));
         clone.querySelectorAll('input[type="file"]').forEach(el => el.remove());
         const styles = document.querySelector('style').outerHTML;
+        const exportedSheetUrl = JSON.stringify(getSheetUrl());
 
         const html = `<!DOCTYPE html>
 <html lang="vi">
@@ -1301,6 +1364,53 @@
 </head>
 <body class="preview-mode">
   ${clone.outerHTML}
+  <script>
+    (function () {
+      const SHEET_URL = ${exportedSheetUrl};
+      const form = document.getElementById('rsvp-form');
+      const list = document.getElementById('wishes-list');
+      const feedback = document.getElementById('rsvp-feedback');
+      function addCard(name, status, guests, message) {
+        const card = document.createElement('div');
+        card.className = 'wish-card';
+        card.innerHTML = '<div class="wish-top"><span class="wish-author"></span><span class="wish-meta"></span></div><p class="wish-text"></p>';
+        card.querySelector('.wish-author').textContent = name;
+        card.querySelector('.wish-meta').textContent = status + ' • ' + guests + ' khách';
+        card.querySelector('.wish-text').textContent = message;
+        list.prepend(card);
+      }
+      if (SHEET_URL) {
+        fetch(SHEET_URL).then(r => r.json()).then(d => {
+          if (d && d.ok && Array.isArray(d.items) && d.items.length) {
+            list.innerHTML = '';
+            d.items.slice().reverse().forEach(i => addCard(i.name || 'Khách mời', i.status || '', i.guests || 1, i.message || ''));
+          }
+        }).catch(() => {});
+      }
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('rsvp-name').value.trim();
+          const status = document.getElementById('rsvp-status').value;
+          const guests = document.getElementById('rsvp-guests').value;
+          const message = document.getElementById('rsvp-message').value.trim();
+          if (!name || !message) return;
+          addCard(name, status, guests, message);
+          form.reset();
+          if (SHEET_URL && feedback) {
+            feedback.classList.remove('hidden');
+            feedback.textContent = '⏳ Đang lưu vào Google Sheet...';
+            try {
+              await fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name, status, guests, message }) });
+              feedback.textContent = '✅ Đã gửi & lưu tự động vào Google Sheet!';
+            } catch {
+              feedback.textContent = '⚠️ Lỗi kết nối Google Sheet.';
+            }
+          }
+        });
+      }
+    })();
+  <\/script>
 </body>
 </html>`;
 
