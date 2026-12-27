@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khung sườn Thiệp Mời Đám Cưới</title>
+  <style>
+    :root {
+      --background: #faf8f6;
+      --foreground: #292524;
+      --card: #ffffff;
+      --border: #e7e5e4;
+      --muted-foreground: #78716c;
+      --primary: #be123c;
+      --primary-foreground: #ffffff;
+      --error: #dc2626;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Sticky Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 10px 16px;
+    }
+
+    .top-bar-inner {
+      max-width: 896px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background-color: rgba(190, 18, 60, 0.12);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .brand-hint {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background-color: var(--background);
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: #f3f0ec;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      background-color: var(--primary);
+    }
+
+    .btn-soft {
+      background-color: rgba(190, 18, 60, 0.12);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .btn-soft:hover {
+      background-color: rgba(190, 18, 60, 0.2);
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 9px 14px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-overflow {
+      overflow: hidden;
+    }
+
+    .card-pad {
+      padding: 20px;
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 512px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .grid-4 {
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Upload Frames */
+    .frame-box-hero {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+
+    @media (min-width: 640px) {
+      .frame-box-hero {
+        aspect-ratio: 21 / 9;
+      }
+    }
+
+    .frame-box-portrait {
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 3 / 4;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .frame-box-story {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .frame-box-event {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .frame-box-gallery {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .frame-box-qr {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .frame-box-footer {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .upload-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 2px dashed var(--border);
+      border-radius: inherit;
+      background-color: rgba(250, 248, 246, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .upload-frame-hero {
+      border: none;
+      border-bottom: 1px dashed var(--border);
+      border-radius: 0;
+    }
+
+    .upload-frame:hover,
+    .upload-frame.drag-over {
+      border-color: var(--primary);
+      background-color: rgba(190, 18, 60, 0.06);
+    }
+
+    .preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-img-contain {
+      object-fit: contain;
+      background-color: #ffffff;
+    }
+
+    .upload-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      gap: 6px;
+    }
+
+    .placeholder-icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .placeholder-title {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .placeholder-sub {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .placeholder-badge {
+      margin-top: 4px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      background-color: rgba(190, 18, 60, 0.12);
+      color: var(--primary);
+    }
+
+    .frame-actions {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: flex;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .frame-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .frame-btn-danger {
+      color: var(--error);
+    }
+
+    /* Hero Text */
+    .hero-body {
+      padding: 28px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted-foreground);
+    }
+
+    .hero-names {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 640px) {
+      .hero-names {
+        font-size: 36px;
+      }
+    }
+
+    .amp {
+      color: var(--primary);
+      margin: 0 8px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      max-width: 560px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background-color: var(--background);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Countdown */
+    .countdown-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .countdown-box {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--background);
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .countdown-num {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-label {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    /* Forms & Inputs */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--background);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--primary);
+    }
+
+    .input-inline {
+      width: auto;
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+
+    /* Wishes */
+    .wishes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .wish-card {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wish-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .wish-author {
+      font-weight: 600;
+    }
+
+    .wish-meta {
+      color: var(--primary);
+    }
+
+    .wish-text {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    /* Helper spacing */
+    .stack-sm {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stack-md {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-primary {
+      color: var(--primary);
+    }
+
+    .text-muted {
+      color: var(--muted-foreground);
+    }
+
+    .text-xs {
+      font-size: 12px;
+    }
+
+    .text-sm {
+      font-size: 14px;
+    }
+
+    .text-base {
+      font-size: 16px;
+    }
+
+    .font-semibold {
+      font-weight: 600;
+    }
+
+    .gallery-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Edit & Preview Modes */
+    .edit-mode [data-editable="true"] {
+      outline: 1px dashed rgba(190, 18, 60, 0.45);
+      outline-offset: 3px;
+      border-radius: 4px;
+      transition: outline-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .edit-mode [data-editable="true"]:hover,
+    .edit-mode [data-editable="true"]:focus {
+      outline: 1.5px solid var(--primary);
+      background-color: rgba(190, 18, 60, 0.05);
+    }
+
+    .preview-mode .editor-only {
+      display: none !important;
+    }
+
+    .preview-mode .upload-frame {
+      border-style: solid;
+    }
+  </style>
+</head>
+<body class="edit-mode">
+
+  <!-- Sticky Control Bar -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <span class="brand-icon">💍</span>
+        <div>
+          <h1 class="brand-title">Khung sườn Thiệp Mời Đám Cưới</h1>
+          <p id="mode-hint" class="brand-hint">Bấm vào chữ để sửa • Bấm hoặc kéo thả ảnh vào khung để tải lên</p>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button id="toggle-mode-btn" type="button" class="btn">👁️ Xem trước</button>
+        <button id="export-btn" type="button" class="btn btn-primary">⬇️ Xuất HTML</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="invitation-root" class="container">
+
+    <!-- 1. HERO / BÌA THIỆP -->
+    <section class="card card-overflow">
+      <div class="frame-box-hero">
+        <div class="upload-frame upload-frame-hero" data-frame-id="hero-cover">
+          <img class="preview-img" src="samples/hero.jpg" alt="Ảnh bìa đám cưới" />
+          <div class="upload-placeholder hidden">
+            <div class="placeholder-icon">🖼️</div>
+            <p class="placeholder-title">Khung Ảnh Bìa Chính (Hero Banner)</p>
+            <p class="placeholder-sub">Khuyên dùng ảnh ngang (16:9). Bấm hoặc kéo thả ảnh vào đây</p>
+            <span class="editor-only placeholder-badge">Chọn ảnh tải lên</span>
+          </div>
+          <div class="editor-only frame-actions">
+            <button type="button" class="frame-btn change-btn">Đổi ảnh</button>
+            <button type="button" class="frame-btn frame-btn-danger remove-btn">Xóa</button>
+          </div>
+          <input type="file" accept="image/*" class="file-input hidden" />
+        </div>
+      </div>
+
+      <div class="hero-body">
+        <p class="hero-eyebrow" data-editable="true">Save The Date • Trân Trọng Kính Mời</p>
+        <h2 class="hero-names">
+          <span data-editable="true">Minh Anh</span>
+          <span class="amp">&amp;</span>
+          <span data-editable="true">Hoàng Nam</span>
+        </h2>
+        <p class="hero-desc" data-editable="true">
+          Sự hiện diện của quý vị là niềm vinh hạnh lớn nhất trong ngày trọng đại của gia đình chúng tôi.
+        </p>
+        <div class="pill-row">
+          <span class="pill" data-editable="true">📅 Chủ Nhật, 28.12.2026</span>
+          <span class="pill" data-editable="true">📍 TP. Hồ Chí Minh</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ĐẾM NGƯỢC (COUNTDOWN) -->
+    <section class="card card-pad">
+      <div class="countdown-header">
+        <h3 class="text-base font-semibold" data-editable="true">Đếm ngược tới ngày chung đôi</h3>
+        <label class="editor-only text-xs text-muted" style="display:flex;align-items:center;gap:8px;">
+          Ngày cưới:
+          <input id="wedding-date-input" type="datetime-local" value="2026-12-28T11:00" class="input input-inline" />
+        </label>
+      </div>
+      <div class="grid-4">
+        <div class="countdown-box">
+          <div id="cd-days" class="countdown-num">00</div>
+          <div class="countdown-label">Ngày</div>
+        </div>
+        <div class="countdown-box">
+          <div id="cd-hours" class="countdown-num">00</div>
+          <div class="countdown-label">Giờ</div>
+        </div>
+        <div class="countdown-box">
+          <div id="cd-mins" class="countdown-num">00</div>
+          <div class="countdown-label">Phút</div>
+        </div>
+        <div class="countdown-box">
+          <div id="cd-secs" class="countdown-num">00</div>
+          <div class="countdown-label">Giây</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CÔ DÂU & CHÚ RỂ -->
+    <section class="section-stack">
+      <div class="section-header">
+        <h3 class="section-title" data-editable="true">Nhân Vật Chính</h3>
+        <p class="section-subtitle" data-editable="true">Giới thiệu hai bên gia đình &amp; cặp đôi</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Chú rể -->
+        <div class="card card-pad stack-md text-center">
+          <div class="frame-box-portrait">
+            <div class="upload-frame" data-frame-id="groom-photo">
+              <img class="preview-img" src="samples/groom.jpg" alt="Ảnh chú rể" />
+              <div class="upload-placeholder hidden">
+                <span class="placeholder-icon">🤵</span>
+                <p class="placeholder-title">Khung Ảnh Chú Rể</p>
+                <p class="placeholder-sub">Tỉ lệ dọc 3:4</p>
+                <span class="editor-only placeholder-badge">Tải ảnh</span>
+              </div>
+              <div class="editor-only frame-actions">
+                <button type="button" class="frame-btn change-btn">Đổi</button>
+                <button type="button" class="frame-btn frame-btn-danger remove-btn">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="stack-sm">
+            <p class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.08em;" data-editable="true">Chú Rể • Nhà Trai</p>
+            <h4 class="section-title" data-editable="true">Nguyễn Hoàng Nam</h4>
+            <p class="text-xs text-muted" data-editable="true">Con ông: Nguyễn Văn A &amp; Bà: Trần Thị B</p>
+            <p class="text-xs text-muted" data-editable="true">Một chàng trai ấm áp, luôn tin rằng gia đình là nơi bình yên nhất.</p>
+          </div>
+        </div>
+
+        <!-- Cô dâu -->
+        <div class="card card-pad stack-md text-center">
+          <div class="frame-box-portrait">
+            <div class="upload-frame" data-frame-id="bride-photo">
+              <img class="preview-img" src="samples/bride.jpg" alt="Ảnh cô dâu" />
+              <div class="upload-placeholder hidden">
+                <span class="placeholder-icon">👰</span>
+                <p class="placeholder-title">Khung Ảnh Cô Dâu</p>
+                <p class="placeholder-sub">Tỉ lệ dọc 3:4</p>
+                <span class="editor-only placeholder-badge">Tải ảnh</span>
+              </div>
+              <div class="editor-only frame-actions">
+                <button type="button" class="frame-btn change-btn">Đổi</button>
+                <button type="button" class="frame-btn frame-btn-danger remove-btn">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="stack-sm">
+            <p class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.08em;" data-editable="true">Cô Dâu • Nhà Gái</p>
+            <h4 class="section-title" data-editable="true">Lê Minh Anh</h4>
+            <p class="text-xs text-muted" data-editable="true">Con ông: Lê Văn C &amp; Bà: Phạm Thị D</p>
+            <p class="text-xs text-muted" data-editable="true">Cô gái yêu thích sự giản dị, nụ cười rạng rỡ và những chuyến đi cùng nhau.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CÂU CHUYỆN TÌNH YÊU -->
+    <section class="section-stack">
+      <div class="section-header">
+        <h3 class="section-title" data-editable="true">Câu Chuyện Tình Yêu</h3>
+        <p class="section-subtitle" data-editable="true">Những cột mốc đáng nhớ trên hành trình của chúng mình</p>
+      </div>
+
+      <div class="grid-3">
+        <!-- Milestone 1 -->
+        <div class="card card-pad stack-md">
+          <div class="frame-box-story">
+            <div class="upload-frame">
+              <img class="preview-img hidden" alt="Kỷ niệm 1" />
+              <div class="upload-placeholder">
+                <span class="placeholder-icon">📸</span>
+                <p class="placeholder-title">Ảnh Kỷ Niệm 1</p>
+                <span class="editor-only text-xs text-primary">+ Tải ảnh</span>
+              </div>
+              <div class="editor-only frame-actions hidden">
+                <button type="button" class="frame-btn change-btn">Đổi</button>
+                <button type="button" class="frame-btn frame-btn-danger remove-btn">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="stack-sm">
+            <span class="text-xs font-semibold text-primary" data-editable="true">Tháng 05 / 2022</span>
+            <h4 class="text-sm font-semibold" data-editable="true">Lần đầu gặp gỡ</h4>
+            <p class="text-xs text-muted" data-editable="true">Một buổi chiều mưa tình cờ tại quán cà phê quen, ánh mắt chạm nhau.</p>
+          </div>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="card card-pad stack-md">
+          <div class="frame-box-story">
+            <div class="upload-frame">
+              <img class="preview-img hidden" alt="Kỷ niệm 2" />
+              <div class="upload-placeholder">
+                <span class="placeholder-icon">📸</span>
+                <p class="placeholder-title">Ảnh Kỷ Niệm 2</p>
+                <span class="editor-only text-xs text-primary">+ Tải ảnh</span>
+              </div>
+              <div class="editor-only frame-actions hidden">
+                <button type="button" class="frame-btn change-btn">Đổi</button>
+                <button type="button" class="frame-btn frame-btn-danger remove-btn">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="stack-sm">
+            <span class="text-xs font-semibold text-primary" data-editable="true">Tháng 11 / 2024</span>
+            <h4 class="text-sm font-semibold" data-editable="true">Lời cầu hôn</h4>
+            <p class="text-xs text-muted" data-editable="true">Dưới ánh hoàng hôn bên bờ biển, câu hỏi "Làm vợ anh nhé?" được thốt lên.</p>
+          </div>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="card card-pad stack-md">
+          <div class="frame-box-story">
+            <div class="upload-frame">
+              <img class="preview-img hidden" alt="Kỷ niệm 3" />
+              <div class="upload-placeholder">
+                <span class="placeholder-icon">📸</span>
+                <p class="placeholder-title">Ảnh Kỷ Niệm 3</p>
+                <span class="editor-only text-xs text-primary">+ Tải ảnh</span>
+              </div>
+              <div class="editor-only frame-actions hidden">
+                <button type="button" class="frame-btn change-btn">Đổi</button>
+                <button type="button" class="frame-btn frame-btn-danger remove-btn">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="stack-sm">
+            <span class="text-xs font-semibold text-primary" data-editable="true">Tháng 12 / 2026</span>
+            <h4 class="text-sm font-semibold" data-editable="true">Về chung một nhà</h4>
+            <p class="text-xs text-muted" data-editable="true">Chính thức viết tiếp chương mới của cuộc đời bên gia đình và bạn bè.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. THỜI GIAN & ĐỊA ĐIỂM -->
+    <section class="section-stack">
+      <div class="section-header">
+        <h3 class="section-title" data-editable="true">Thông Tin Hôn Lễ</h3>
+        <p class="section-subtitle" data-editable="true">Thời gian, địa điểm tổ chức và sơ đồ đường đi</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Lễ Gia Tiên -->
+        <div class="card card-pad stack-md">
+          <div class="frame-box-event">
+            <div class="upload-frame">
+              <img class="preview-img hidden" alt="Ảnh Lễ Gia Tiên" />
+              <div class="upload-placeholder">
+                <span class="placeholder-icon">🏮</span>
+                <p class="placeholder-title">Khung Ảnh Tư Gia / Lễ Gia Tiên</p>
+                <span class="editor-only text-xs text-primary">+ Tải ảnh</span>
+              </div>
+              <div class="editor-only frame-actions hidden">
+                <button type="button" class="frame-btn change-btn">Đổi</button>
+                <button type="button" class="frame-btn frame-btn-danger remove-btn">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="stack-sm">
+            <h4 class="text-base font-semibold" data-editable="true">Lễ Vu Quy &amp; Lễ Thành Hôn</h4>
+            <p class="text-xs text-muted" data-editable="true">⏰ 08:30 Sáng • Chủ Nhật, 28/12/2026</p>
+            <p class="text-xs text-muted" data-editable="true">📍 Số 123 Đường Hoa Hồng, Quận Phú Nhuận, TP. HCM</p>
+          </div>
+        </div>
+
+        <!-- Tiệc Cưới -->
+        <div class="card card-pad stack-md">
+          <div class="frame-box-event">
+            <div class="upload-frame">
+              <img class="preview-img hidden" alt="Ảnh Nhà Hàng Tiệc Cưới" />
+              <div class="upload-placeholder">
+                <span class="placeholder-icon">🥂</span>
+                <p class="placeholder-title">Khung Ảnh Sảnh Tiệc / Bản Đồ</p>
+                <span class="editor-only text-xs text-primary">+ Tải ảnh</span>
+              </div>
+              <div class="editor-only frame-actions hidden">
+                <button type="button" class="frame-btn change-btn">Đổi</button>
+                <button type="button" class="frame-btn frame-btn-danger remove-btn">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="stack-sm">
+            <h4 class="text-base font-semibold" data-editable="true">Tiệc Mừng Chung Vui</h4>
+            <p class="text-xs text-muted" data-editable="true">⏰ 18:00 Tối • Chủ Nhật, 28/12/2026 (Đón khách lúc 17:30)</p>
+            <p class="text-xs text-muted" data-editable="true">📍 Trung Tâm Hội Nghị White Palace, Sảnh Diamond</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ALBUM ẢNH CƯỚI (GALLERY) -->
+    <section class="section-stack">
+      <div class="gallery-header">
+        <div>
+          <h3 class="section-title" data-editable="true">Album Ảnh Cưới</h3>
+          <p class="section-subtitle" data-editable="true">Khoảnh khắc hạnh phúc của chúng mình</p>
+        </div>
+        <div class="editor-only toolbar-actions">
+          <label class="btn" style="background-color: var(--card);">
+            📤 Tải nhiều ảnh
+            <input id="bulk-gallery-input" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+          <button id="add-gallery-frame-btn" type="button" class="btn btn-soft">
+            + Thêm khung ảnh
+          </button>
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid">
+        <!-- 6 default gallery frames -->
+      </div>
+    </section>
+
+    <!-- 7. MỪNG CƯỚI / QR CODE -->
+    <section class="section-stack">
+      <div class="section-header">
+        <h3 class="section-title" data-editable="true">Hộp Mừng Cưới</h3>
+        <p class="section-subtitle" data-editable="true">Gửi trao yêu thương từ phương xa</p>
+      </div>
+
+      <div class="grid-2" style="max-width: 672px; margin: 0 auto; width: 100%;">
+        <!-- QR Nhà Trai -->
+        <div class="card card-pad stack-md text-center">
+          <h4 class="text-sm font-semibold" data-editable="true">Mừng Cưới Nhà Trai</h4>
+          <div class="frame-box-qr">
+            <div class="upload-frame">
+              <img class="preview-img preview-img-contain hidden" alt="QR Nhà Trai" />
+              <div class="upload-placeholder">
+                <span class="placeholder-icon">📱</span>
+                <p class="placeholder-title">Khung Ảnh QR</p>
+                <span class="editor-only text-xs text-primary">Tải QR</span>
+              </div>
+              <div class="editor-only frame-actions hidden">
+                <button type="button" class="frame-btn change-btn">Đổi</button>
+                <button type="button" class="frame-btn frame-btn-danger remove-btn">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="stack-sm text-xs text-muted">
+            <p data-editable="true">Ngân hàng: Vietcombank</p>
+            <p data-editable="true">STK: 0123 4567 8910</p>
+            <p data-editable="true">Chủ TK: NGUYEN HOANG NAM</p>
+          </div>
+        </div>
+
+        <!-- QR Nhà Gái -->
+        <div class="card card-pad stack-md text-center">
+          <h4 class="text-sm font-semibold" data-editable="true">Mừng Cưới Nhà Gái</h4>
+          <div class="frame-box-qr">
+            <div class="upload-frame">
+              <img class="preview-img preview-img-contain hidden" alt="QR Nhà Gái" />
+              <div class="upload-placeholder">
+                <span class="placeholder-icon">📱</span>
+                <p class="placeholder-title">Khung Ảnh QR</p>
+                <span class="editor-only text-xs text-primary">Tải QR</span>
+              </div>
+              <div class="editor-only frame-actions hidden">
+                <button type="button" class="frame-btn change-btn">Đổi</button>
+                <button type="button" class="frame-btn frame-btn-danger remove-btn">Xóa</button>
+              </div>
+              <input type="file" accept="image/*" class="file-input hidden" />
+            </div>
+          </div>
+          <div class="stack-sm text-xs text-muted">
+            <p data-editable="true">Ngân hàng: Techcombank</p>
+            <p data-editable="true">STK: 1903 4567 8910</p>
+            <p data-editable="true">Chủ TK: LE MINH ANH</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. XÁC NHẬN THAM DỰ (RSVP) & SỔ LƯU BÚT -->
+    <section class="grid-2">
+      <form id="rsvp-form" class="card card-pad stack-md">
+        <h3 class="text-base font-semibold" data-editable="true">Xác Nhận Tham Dự &amp; Gửi Lời Chúc</h3>
+        <div class="field">
+          <label class="field-label">Tên của bạn</label>
+          <input id="rsvp-name" type="text" required placeholder="Ví dụ: Anh Tuấn - Bạn chú rể" class="input" />
+        </div>
+        <div class="grid-2" style="gap: 12px;">
+          <div class="field">
+            <label class="field-label">Tham dự</label>
+            <select id="rsvp-status" class="input">
+              <option value="Sẽ tham dự">Có, mình sẽ đến</option>
+              <option value="Xin phép vắng">Tiếc quá, mình bận</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label">Số lượng khách</label>
+            <input id="rsvp-guests" type="number" min="1" max="10" value="1" class="input" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Lời chúc gửi cặp đôi</label>
+          <textarea id="rsvp-message" rows="3" required placeholder="Chúc hai bạn trăm năm hạnh phúc..." class="input"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          Gửi Xác Nhận &amp; Lời Chúc
+        </button>
+      </form>
+
+      <div class="card card-pad stack-md">
+        <h3 class="text-base font-semibold">Sổ Lưu Bút</h3>
+        <div id="wishes-list" class="wishes-list">
+          <div class="wish-card">
+            <div class="wish-top">
+              <span class="wish-author">Chị Lan (Đồng nghiệp)</span>
+              <span class="wish-meta">Sẽ tham dự • 2 khách</span>
+            </div>
+            <p class="wish-text">Chúc Minh Anh và Hoàng Nam trăm năm hạnh phúc, sớm có tin vui nhé!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FOOTER / ẢNH KẾT -->
+    <footer class="card card-pad stack-md text-center">
+      <div class="frame-box-footer">
+        <div class="upload-frame">
+          <img class="preview-img hidden" alt="Ảnh kết" />
+          <div class="upload-placeholder" style="padding: 8px; gap: 2px;">
+            <span style="font-size: 18px;">❤️</span>
+            <p class="text-xs">Ảnh kết</p>
+          </div>
+          <div class="editor-only frame-actions hidden" style="inset: 0; top: 0; right: 0; background: rgba(0,0,0,0.4); align-items: center; justify-content: center;">
+            <button type="button" class="frame-btn change-btn">Đổi</button>
+          </div>
+          <input type="file" accept="image/*" class="file-input hidden" />
+        </div>
+      </div>
+      <p class="text-sm font-semibold" data-editable="true">Thank You! • Chân thành cảm ơn sự hiện diện của quý vị</p>
+      <p class="text-xs text-muted" data-editable="true">Minh Anh &amp; Hoàng Nam • 28.12.2026</p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const toggleModeBtn = document.getElementById('toggle-mode-btn');
+      const modeHint = document.getElementById('mode-hint');
+      const exportBtn = document.getElementById('export-btn');
+      const galleryGrid = document.getElementById('gallery-grid');
+      const addGalleryBtn = document.getElementById('add-gallery-frame-btn');
+      const bulkGalleryInput = document.getElementById('bulk-gallery-input');
+      const dateInput = document.getElementById('wedding-date-input');
+
+      // 1. Setup Upload Frame Behavior
+      function bindUploadFrame(frame) {
+        if (frame.dataset.bound === '1') return;
+        frame.dataset.bound = '1';
+
+        const fileInput = frame.querySelector('.file-input');
+        const previewImg = frame.querySelector('.preview-img');
+        const placeholder = frame.querySelector('.upload-placeholder');
+        const actions = frame.querySelector('.frame-actions');
+        const changeBtn = frame.querySelector('.change-btn');
+        const removeBtn = frame.querySelector('.remove-btn');
+
+        function loadFile(file) {
+          if (!file || !file.type.startsWith('image/')) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            previewImg.src = e.target.result;
+            previewImg.classList.remove('hidden');
+            if (placeholder) placeholder.classList.add('hidden');
+            if (actions) actions.classList.remove('hidden');
+          };
+          reader.readAsDataURL(file);
+        }
+
+        frame.addEventListener('click', (e) => {
+          if (body.classList.contains('preview-mode')) return;
+          if (e.target.closest('.frame-actions')) return;
+          fileInput.click();
+        });
+
+        if (changeBtn) {
+          changeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            fileInput.click();
+          });
+        }
+
+        if (removeBtn) {
+          removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            previewImg.src = '';
+            previewImg.classList.add('hidden');
+            if (placeholder) placeholder.classList.remove('hidden');
+            if (actions) actions.classList.add('hidden');
+            fileInput.value = '';
+          });
+        }
+
+        fileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            loadFile(e.target.files[0]);
+          }
+        });
+
+        // Drag & Drop support
+        frame.addEventListener('dragover', (e) => {
+          if (body.classList.contains('preview-mode')) return;
+          e.preventDefault();
+          frame.classList.add('drag-over');
+        });
+        frame.addEventListener('dragleave', () => {
+          frame.classList.remove('drag-over');
+        });
+        frame.addEventListener('drop', (e) => {
+          if (body.classList.contains('preview-mode')) return;
+          e.preventDefault();
+          frame.classList.remove('drag-over');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            loadFile(e.dataTransfer.files[0]);
+          }
+        });
+      }
+
+      document.querySelectorAll('.upload-frame').forEach(bindUploadFrame);
+
+      // 2. Gallery Frames
+      let galleryCount = 0;
+      function createGalleryFrame(initialDataUrl = null) {
+        galleryCount++;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'frame-box-gallery';
+        wrapper.innerHTML = `
+          <div class="upload-frame">
+            <img class="preview-img ${initialDataUrl ? '' : 'hidden'}" src="${initialDataUrl || ''}" alt="Ảnh cưới ${galleryCount}" />
+            <div class="upload-placeholder ${initialDataUrl ? 'hidden' : ''}">
+              <span class="placeholder-icon">🖼️</span>
+              <p class="placeholder-title">Ảnh Album #${galleryCount}</p>
+              <span class="editor-only text-xs text-primary">+ Tải ảnh</span>
+            </div>
+            <div class="editor-only frame-actions ${initialDataUrl ? '' : 'hidden'}">
+              <button type="button" class="frame-btn change-btn">Đổi</button>
+              <button type="button" class="frame-btn frame-btn-danger remove-btn">Xóa</button>
+            </div>
+            <input type="file" accept="image/*" class="file-input hidden" />
+          </div>
+        `;
+        galleryGrid.appendChild(wrapper);
+        bindUploadFrame(wrapper.querySelector('.upload-frame'));
+      }
+
+      for (let i = 0; i < 6; i++) createGalleryFrame();
+
+      addGalleryBtn.addEventListener('click', () => createGalleryFrame());
+
+      bulkGalleryInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+        if (!files.length) return;
+        const emptyFrames = Array.from(galleryGrid.querySelectorAll('.upload-frame')).filter(f =>
+          f.querySelector('.preview-img').classList.contains('hidden')
+        );
+        files.forEach((file, idx) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            if (idx < emptyFrames.length) {
+              const frame = emptyFrames[idx];
+              frame.querySelector('.preview-img').src = ev.target.result;
+              frame.querySelector('.preview-img').classList.remove('hidden');
+              frame.querySelector('.upload-placeholder').classList.add('hidden');
+              frame.querySelector('.frame-actions').classList.remove('hidden');
+            } else {
+              createGalleryFrame(ev.target.result);
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+        e.target.value = '';
+      });
+
+      // 3. Inline Text Editing & Mode Toggle
+      function syncEditableState() {
+        const isEdit = body.classList.contains('edit-mode');
+        document.querySelectorAll('[data-editable="true"]').forEach(el => {
+          el.contentEditable = isEdit ? 'true' : 'false';
+        });
+      }
+      syncEditableState();
+
+      toggleModeBtn.addEventListener('click', () => {
+        const isEdit = body.classList.contains('edit-mode');
+        if (isEdit) {
+          body.classList.remove('edit-mode');
+          body.classList.add('preview-mode');
+          toggleModeBtn.textContent = '✏️ Quay lại chỉnh sửa';
+          modeHint.textContent = 'Đang ở chế độ Xem trước thiệp hoàn chỉnh';
+        } else {
+          body.classList.remove('preview-mode');
+          body.classList.add('edit-mode');
+          toggleModeBtn.textContent = '👁️ Xem trước';
+          modeHint.textContent = 'Bấm vào chữ để sửa • Bấm hoặc kéo thả ảnh vào khung để tải lên';
+        }
+        syncEditableState();
+      });
+
+      // 4. Countdown Timer
+      function updateCountdown() {
+        const target = new Date(dateInput.value).getTime();
+        const now = Date.now();
+        const diff = Math.max(0, target - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      dateInput.addEventListener('change', updateCountdown);
+
+      // 5. RSVP & Wishes
+      const rsvpForm = document.getElementById('rsvp-form');
+      const wishesList = document.getElementById('wishes-list');
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('rsvp-name').value.trim();
+        const status = document.getElementById('rsvp-status').value;
+        const guests = document.getElementById('rsvp-guests').value;
+        const message = document.getElementById('rsvp-message').value.trim();
+        if (!name || !message) return;
+
+        const card = document.createElement('div');
+        card.className = 'wish-card';
+        const header = document.createElement('div');
+        header.className = 'wish-top';
+        const nameEl = document.createElement('span');
+        nameEl.className = 'wish-author';
+        nameEl.textContent = name;
+        const statusEl = document.createElement('span');
+        statusEl.className = 'wish-meta';
+        statusEl.textContent = `${status} • ${guests} khách`;
+        header.append(nameEl, statusEl);
+
+        const msgEl = document.createElement('p');
+        msgEl.className = 'wish-text';
+        msgEl.textContent = message;
+
+        card.append(header, msgEl);
+        wishesList.prepend(card);
+        rsvpForm.reset();
+      });
+
+      // 6. Export Standalone HTML (with embedded CSS, zero external CDN)
+      exportBtn.addEventListener('click', () => {
+        const clone = document.getElementById('invitation-root').cloneNode(true);
+        clone.querySelectorAll('.editor-only').forEach(el => el.remove());
+        clone.querySelectorAll('[data-editable]').forEach(el => el.removeAttribute('contenteditable'));
+        clone.querySelectorAll('input[type="file"]').forEach(el => el.remove());
+        const styles = document.querySelector('style').outerHTML;
+
+        const html = `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Mời Đám Cưới</title>
+  ${styles}
+</head>
+<body class="preview-mode">
+  ${clone.outerHTML}
+</body>
+</html>`;
+
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'thiep-moi-dam-cuoi.html';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
+</html>
